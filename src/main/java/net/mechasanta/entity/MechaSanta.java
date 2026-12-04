@@ -1,6 +1,7 @@
 package net.mechasanta.entity;
 
 import java.util.EnumSet;
+import java.util.UUID;
 
 import net.mechasanta.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
@@ -73,7 +74,7 @@ public class MechaSanta extends Monster {
     public static final double ORBIT_SPEED = 0.10D;
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(
-            this.getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
+            UUID.randomUUID(), this.getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
     private boolean wasPhaseTwo;
 
     public MechaSanta(EntityType<? extends MechaSanta> type, Level level) {
@@ -157,6 +158,19 @@ public class MechaSanta extends Monster {
     }
 
     // ---- стрельба ----
+
+    /**
+     * Толчок жертвы: в сторону (dx, dz) с силой strength и небольшим подбрасыванием.
+     * Вызывать после успешного урона: тогда скорость сама уйдёт игроку на клиент (в 26.2 у knockback другая сигнатура).
+     */
+    public static void push(LivingEntity victim, double dx, double dz, double strength, double lift) {
+        double len = Math.sqrt(dx * dx + dz * dz);
+        if (len < 1.0E-4D) {
+            return;
+        }
+        var m = victim.getDeltaMovement();
+        victim.setDeltaMovement(m.x + dx / len * strength, Math.max(m.y, lift), m.z + dz / len * strength);
+    }
 
     /** Положение точки на теле: сбоку (влево +, вправо -), вперёд, на высоте от ног. */
     private double[] mount(double side, double forward, double height) {
@@ -359,7 +373,7 @@ public class MechaSanta extends Monster {
                         this.dashHit = true;
                         this.boss.doHurtTarget(level, target);
                         // Сокрушающий удар: сильное отбрасывание вперёд по ходу рывка.
-                        target.knockback(1.8D, -this.dashX, -this.dashZ);
+                        MechaSanta.push(target, this.dashX, this.dashZ, 1.8D, 0.4D);
                         this.dashTimer = Math.min(this.dashTimer, 4);
                     }
                     this.dashTimer--;

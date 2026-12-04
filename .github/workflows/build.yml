@@ -45,7 +45,7 @@ jobs:
               for c in net.minecraft.world.entity.ai.goal.MeleeAttackGoal net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal; do
                 echo
                 echo "=== javap $c (constructors)"
-                javap -cp "$j" -p "$c" | grep -E "\($"  -e "Goal\("
+                javap -cp "$j" -p "$c" | grep -E "Goal\("
               done
               for c in net.minecraft.server.level.ServerLevel net.minecraft.world.level.Level net.minecraft.world.entity.Entity net.minecraft.world.entity.monster.Monster net.minecraft.world.entity.Mob net.minecraft.world.entity.LivingEntity; do
                 echo

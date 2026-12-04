@@ -84,8 +84,8 @@ public class MechaRocket extends ThrowableItemProjectile {
             double falloff = 1.0D - dist / RADIUS;
             float damage = (float) Math.max(2.0D, DAMAGE * falloff);
             if (victim.hurtServer(level, source, damage)) {
-                // Отбрасывание от центра взрыва (вектор от жертвы к взрыву).
-                victim.knockback(0.4D + 1.2D * falloff, x - victim.getX(), z - victim.getZ());
+                // Отбрасывание от центра взрыва (вектор от взрыва к жертве).
+                MechaSanta.push(victim, victim.getX() - x, victim.getZ() - z, 0.4D + 1.2D * falloff, 0.35D);
             }
         }
         this.discard();
