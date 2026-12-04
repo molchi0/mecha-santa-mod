@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "mecha_santa",
+  "version": "${version}",
+  "name": "Mecha-Santa",
+  "description": "Босс Мехосанта: огромный механический Санта на гусеницах. Стадия 1: два пулемёта и рывки при перезарядке. Стадия 2 (половина здоровья): базуки и реактивный ранец, летает и обстреливает взрывными ракетами. Здоровье как у визера. Награда: алмаз и статуэтка Мехосанты.",
+  "authors": [
+    "Артём"
+  ],
+  "license": "MIT",
+  "icon": "assets/mecha_santa/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.mechasanta.MechaSantaMod"
+    ],
+    "client": [
+      "net.mechasanta.client.MechaSantaClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
